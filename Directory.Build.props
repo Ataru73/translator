@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Versione unica per app e installer: aumentala a ogni rilascio, così l'installer aggiorna quella presente. -->
+    <Version>0.2.0</Version>
+  </PropertyGroup>
+</Project>

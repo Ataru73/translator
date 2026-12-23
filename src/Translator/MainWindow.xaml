@@ -1,0 +1,71 @@
+<Window x:Class="Translator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Screen Translator (inglese → italiano)" Width="500" SizeToContent="Height" ResizeMode="CanMinimize"
+        FontFamily="Segoe UI" FontSize="13" Background="#F6F7F9">
+    <Window.Resources>
+        <Style TargetType="Button"><Setter Property="Padding" Value="10,8" /><Setter Property="Margin" Value="0,0,0,6" /></Style>
+        <Style TargetType="ToggleButton"><Setter Property="Padding" Value="10,8" /><Setter Property="Margin" Value="0,0,0,6" /></Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Width" Value="130" />
+        </Style>
+        <Style x:Key="Row" TargetType="DockPanel"><Setter Property="Margin" Value="0,0,0,8" /></Style>
+    </Window.Resources>
+    <StackPanel Margin="16">
+        <Button x:Name="SelectButton" Click="OnSelect" Content="1. Seleziona area  (Ctrl+Shift+F9)" />
+        <Button x:Name="TranslateButton" Click="OnTranslate" Content="2. Traduci ora  (Ctrl+Shift+F10)" />
+        <ToggleButton x:Name="ContinuousToggle" Checked="OnContinuousOn" Unchecked="OnContinuousOff" Content="Traduzione continua  (Ctrl+Shift+F11)" />
+        <Button x:Name="HideButton" Click="OnHide" Content="Nascondi traduzione  (Ctrl+Shift+F12)" />
+
+        <Separator Margin="0,6,0,12" />
+
+        <DockPanel Style="{StaticResource Row}">
+            <TextBlock Style="{StaticResource Label}" Text="Motore" />
+            <ComboBox x:Name="EngineBox" AutomationProperties.Name="Motore" SelectionChanged="OnSettingChanged">
+                <ComboBoxItem Content="MyMemory (online, gratis, quota limitata)" />
+                <ComboBoxItem Content="DeepL (online, richiede chiave API)" />
+                <ComboBoxItem Content="Ollama (locale, sul tuo PC)" />
+            </ComboBox>
+        </DockPanel>
+        <DockPanel x:Name="DeepLRow" Style="{StaticResource Row}">
+            <TextBlock Style="{StaticResource Label}" Text="Chiave DeepL" />
+            <PasswordBox x:Name="DeepLKeyBox" AutomationProperties.Name="Chiave DeepL" PasswordChanged="OnSettingChanged" />
+        </DockPanel>
+        <StackPanel x:Name="OllamaRows">
+            <DockPanel Style="{StaticResource Row}">
+                <TextBlock Style="{StaticResource Label}" Text="Indirizzo Ollama" />
+                <TextBox x:Name="OllamaUrlBox" AutomationProperties.Name="Indirizzo Ollama" TextChanged="OnSettingChanged" />
+            </DockPanel>
+            <DockPanel Style="{StaticResource Row}">
+                <TextBlock Style="{StaticResource Label}" Text="Modello Ollama" />
+                <TextBox x:Name="OllamaModelBox" AutomationProperties.Name="Modello Ollama" TextChanged="OnSettingChanged" />
+            </DockPanel>
+        </StackPanel>
+        <TextBlock x:Name="PrivacyNote" TextWrapping="Wrap" Foreground="#8A5A00" Margin="130,0,0,8"
+                   Text="Il testo letto nell'area selezionata viene inviato a questo servizio online." />
+        <DockPanel Style="{StaticResource Row}">
+            <TextBlock Style="{StaticResource Label}" Text="Posizione" />
+            <ComboBox x:Name="PositionBox" AutomationProperties.Name="Posizione" SelectionChanged="OnSettingChanged">
+                <ComboBoxItem Content="Copri il testo originale" />
+                <ComboBoxItem Content="Sotto l'originale" />
+                <ComboBoxItem Content="Sopra l'originale" />
+            </ComboBox>
+        </DockPanel>
+        <DockPanel Style="{StaticResource Row}">
+            <TextBlock Style="{StaticResource Label}" Text="Dimensione testo" />
+            <TextBlock DockPanel.Dock="Right" Width="28" TextAlignment="Right"
+                       Text="{Binding Value, ElementName=FontSlider, StringFormat=0}" />
+            <Slider x:Name="FontSlider" AutomationProperties.Name="Dimensione testo" Minimum="12" Maximum="60"
+                    TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnSettingChanged" />
+        </DockPanel>
+
+        <Separator Margin="0,4,0,10" />
+        <TextBlock Text="Ultimo testo letto" Foreground="#667" />
+        <TextBox x:Name="SourceBox" AutomationProperties.Name="Ultimo testo letto" IsReadOnly="True"
+                 TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" Margin="0,2,0,8" />
+        <TextBlock Text="Traduzione" Foreground="#667" />
+        <TextBox x:Name="TargetBox" AutomationProperties.Name="Traduzione" IsReadOnly="True"
+                 TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" Margin="0,2,0,8" />
+        <TextBlock x:Name="Status" AutomationProperties.AutomationId="Status" TextWrapping="Wrap" MinHeight="34" />
+    </StackPanel>
+</Window>

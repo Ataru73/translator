@@ -1,0 +1,11 @@
+<Window x:Class="Translator.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Traduzione" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Focusable="False">
+    <Border x:Name="Panel" Background="#E6101318" CornerRadius="6" Padding="12,6">
+        <TextBlock x:Name="Text" Foreground="White" FontFamily="Segoe UI" FontWeight="SemiBold"
+                   TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+</Window>
